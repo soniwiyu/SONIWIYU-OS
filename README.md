@@ -18,7 +18,7 @@ SONIWIYU OS is an AOSP Android 17 ROM project for exactly two Xiaomi devices:
 
 ## Repository status
 
-This repository currently contains project scaffolding and the local Repo manifest for the shared kernel source. Device trees, vendor blobs, firmware, kernel build integration, lunch targets, and installer logic must be added and validated before a bootable ROM can be built.
+Initial project documentation is in place. The exact kernel checkout path and local Repo manifest are pending verification against the kernel repository layout. Device trees, vendor blobs, firmware, kernel build integration, lunch targets, and installer logic have not yet been added or validated.
 
 ## Initialize AOSP
 
@@ -30,14 +30,8 @@ cd ~/SONIWIYU-OS
 repo init --partial-clone --no-use-superproject -b android-latest-release -u https://android.googlesource.com/platform/manifest
 ```
 
-The AOSP `android-latest-release` manifest currently resolves to the Android 17 release branch. Then add this repository's local manifest:
-
-```bash
-mkdir -p .repo/local_manifests
-curl -L https://raw.githubusercontent.com/soniwiyu/SONIWIYU-OS/main/local_manifests/soniwiyu.xml -o .repo/local_manifests/soniwiyu.xml
-repo sync -c -j8
-```
+The AOSP `android-latest-release` manifest currently resolves to the Android 17 release branch. Do not run `repo sync` until the project local manifest has been added and its kernel project path verified.
 
 ## Build status
 
-No device is considered bootable until its device tree, vendor files, firmware dependencies, kernel image/DTB packaging, SELinux policy, and recovery/boot image layout have been validated on hardware.
+No device is considered bootable until its device tree, vendor files, firmware dependencies, kernel image/DTB packaging, SELinux policy, and boot/recovery image layout have been validated on hardware.
