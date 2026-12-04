@@ -19,7 +19,7 @@ if [[ -z "$AOSP_TOP" || ! -d "$AOSP_TOP" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-"$SCRIPT_DIR/validate-device.sh" "$DEVICE" "$AOSP_TOP"
+bash "$SCRIPT_DIR/validate-device.sh" "$DEVICE" "$AOSP_TOP"
 
 cd "$AOSP_TOP"
 
