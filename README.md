@@ -12,7 +12,7 @@ SONIWIYU OS is an AOSP-based custom ROM project planned for two Xiaomi devices:
 - Target platform: Android 18 (AOSP).
 - UI and branding: original SONIWIYU design.
 - Build host: 64-bit Ubuntu Linux PC.
-- Device support: separate product/device configurations for `land` and `rolex`.
+- Device support: one Xiaomi device-tree collection inside this repository, with separate configurations for `land` and `rolex`.
 - Kernel: `soniwiyu/SONIWIYU-Kernel` is a candidate integration; compatibility with the target Android release must be demonstrated before it is selected.
 - Scope is limited to `land` and `rolex`.
 
@@ -31,14 +31,18 @@ Check the official AOSP release status:
 ## Repository layout
 
 ```
-docs/                  Project status and contributor documentation
-manifest/              Repo manifest integration notes/templates
-scripts/                Host checks, AOSP initialization, validation, build
-device/xiaomi/land/     land bring-up requirements
-device/xiaomi/rolex/    rolex bring-up requirements
-vendor/                 Proprietary blob and vendor policy notes
-kernel/                 Kernel integration notes
+docs/                         Project status and contributor documentation
+manifest/                     Repo manifest integration notes/templates
+scripts/                      Host checks, AOSP initialization, validation, build
+device/xiaomi/                 One in-repository Xiaomi device-tree collection
+device/xiaomi/common/          Only configuration verified as shared
+device/xiaomi/land/            Redmi 3S / 3X device-specific tree (MSM8937)
+device/xiaomi/rolex/           Redmi 4A device-specific tree (MSM8917)
+vendor/                        Proprietary blob and vendor policy notes
+kernel/                        Kernel integration notes
 ```
+
+The shared directory is conservative: SoC, board, partition, boot, DTB/DTBO, display/touch, firmware, audio and camera differences stay device-specific unless verified otherwise. See [device/xiaomi/README.md](device/xiaomi/README.md).
 
 ## Quick start
 
